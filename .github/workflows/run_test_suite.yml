@@ -17,12 +17,7 @@
 #
 name: Run the test suite
 
-on:
-  pull_request:
-  push:
-  schedule:
-    - cron: '0 14 * * 5'  # Every Friday 2pm
-  workflow_dispatch:
+on: push
 
 # Drop permissions to minimum for security
 permissions:
@@ -31,7 +26,7 @@ permissions:
 jobs:
   test_suite:
     name: "Run the test suite (GCC ${{ matrix.gcc }}, ${{ matrix.runs-on }})"
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -46,7 +41,7 @@ jobs:
           # so we are skipping GCC 11, 12, 13 here to save CI resources
           - runs-on: ubuntu-24.04
             gcc: 14
-            install:
+            install: null
           - runs-on: ubuntu-24.04
             gcc: 15
             install: binutils g++-15 gcc-15 cpp-15

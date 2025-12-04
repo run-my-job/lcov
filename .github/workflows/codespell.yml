@@ -17,12 +17,7 @@
 #
 name: Enforce codespell-clean spelling
 
-on:
-  pull_request:
-  push:
-  schedule:
-    - cron: '0 14 * * 5'  # Every Friday 2pm
-  workflow_dispatch:
+on: push
 
 # Drop permissions to minimum for security
 permissions:
@@ -31,7 +26,7 @@ permissions:
 jobs:
   codespell:
     name: Enforce codespell-clean spelling
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
